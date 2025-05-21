@@ -93,12 +93,13 @@ document.addEventListener("DOMContentLoaded", function () {
   let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
   
   warningCart.style.display="none"
+  
   biletlər.forEach((item, index) => {
-   
+
   
     const cartDiv = document.createElement("div");
     cartDiv.classList.add("image-wrapper");
-  
+
     cartDiv.innerHTML = `
       <div class="cart2-img">
           <img src="${item.image[0] || 'default.jpg'}" alt="${item.altText || ''}" class="festival-image">
@@ -118,5 +119,8 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
   
     eventCarts.appendChild(cartDiv);
+
+
   });
+  
   

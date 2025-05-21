@@ -82,6 +82,94 @@ document.addEventListener("DOMContentLoaded", function () {
     form_register.style.display = "none";
   });
 
+  const top_column = document.getElementById("top-column");
+
+  // Səbət bölməsini yaradırıq
+  const secContent = document.createElement("div");
+  secContent.className = "sec-content";
+  
+  // Başlıq əlavə edirik
+  const heading = document.createElement("h2");
+  heading.textContent = "Səbət";
+  secContent.appendChild(heading);
+  
+  // Timer konteyneri
+  const timerContainer = document.createElement("div");
+  timerContainer.className = "timer-container";
+  
+ // Sarı xətt (timer-line)
+const timerLine = document.createElement("div");
+timerLine.className = "timer-line";
+timerLine.id = "line";
+
+// Sarı nöqtə (timer-dot)
+const timerDot = document.createElement("div");
+timerDot.className = "timer-dot";
+timerDot.id = "dot";
+timerLine.appendChild(timerDot);
+
+// Zaman göstəricisi
+const timerTime = document.createElement("div");
+timerTime.className = "timer-time";
+timerTime.id = "time";
+timerTime.textContent = "15:00";
+
+// Timer konteynerinə əlavə edirik
+timerContainer.appendChild(timerLine);
+timerContainer.appendChild(timerTime);
+secContent.appendChild(timerContainer);
+
+  
+  top_column.appendChild(secContent);
+  
+
+let timeLeft = 900; 
+const totalTime = 900;
+
+function startTimer() {
+  const interval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(interval);
+      timerTime.textContent = "00:00";
+      timerLine.style.width = "100%";
+      timerDot.style.left = "100%";
+      
+
+      sebet = [];
+      localStorage.setItem("sebet", JSON.stringify(sebet)); 
+      eventCarts.innerHTML = ''; // Kartları HTML-dən silirik
+      totalLabel.textContent = '0 ₼'; // Ümumi qiyməti yeniləyirik
+
+      // Çatdırılma metodlarını gizlədirik
+      if (formArea) formArea.style.display = "none";
+      if (warning_cart) warning_cart.style.display = "flex";
+      if (shopMethod) shopMethod.style.display = "none";
+      if (secContent) secContent.style.display = "none";
+
+
+      return;
+    }
+
+    timeLeft--;
+    updateTimer();
+  }, 1000);
+}
+
+function updateTimer() {
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  timerTime.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+  const progress = ((totalTime - timeLeft) / totalTime) * 100;
+  timerLine.style.width = `${progress}%`;
+  timerDot.style.left = `calc(${progress}% - 7px)`; // Centering the dot by subtracting half the width
+}
+
+// Timer-i başladın
+startTimer();
+
+  
 
     const warning_cart = document.getElementById("warning-cart");
     const eventCarts = document.getElementById("event-carts");
