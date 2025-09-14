@@ -3,7 +3,7 @@ const btnLeft = document.getElementById("left");
 const btnRight = document.getElementById("right");
 
 let slideIndex = 0;
-let slides = [];  
+let slides = [];
 let slideInterval;
 
 function updateSlides() {
@@ -16,14 +16,14 @@ function nextSlide() {
 }
 
 function startAutoSlide() {
-  clearInterval(slideInterval); 
+  clearInterval(slideInterval);
   slideInterval = setInterval(nextSlide, 3000);
 }
 
 btnLeft.addEventListener("click", () => {
   slideIndex = (slideIndex - 1 + slides.length) % slides.length;
   updateSlides();
-  startAutoSlide(); 
+  startAutoSlide();
 });
 
 btnRight.addEventListener("click", () => {
@@ -37,7 +37,7 @@ fetch("Data/cartItem0.json")
 
 
     data.forEach((item, index) => {
-    
+
       if (index < 4) {
         const slide = document.createElement("div");
         slide.classList.add("slide");
@@ -53,19 +53,19 @@ fetch("Data/cartItem0.json")
           </a>
         `;
 
-    
+
         slidesContainer.appendChild(slide);
-        slides.push(slide); 
+        slides.push(slide);
         slide.addEventListener("click", () => {
           localStorage.setItem("selectedCartItem", JSON.stringify(item));
-          window.location.href = "cart.html"; 
+          window.location.href = "cart.html";
         });
       }
-      
+
     });
 
     startAutoSlide();
-    updateSlides(); 
+    updateSlides();
   });
 
 
@@ -74,7 +74,7 @@ const drop_open = document.getElementById("drop-open");
 const drop_menu = document.getElementById("dropdown-menu");
 
 drop_open.addEventListener("click", () => {
-    drop_menu.classList.toggle("open");
+  drop_menu.classList.toggle("open");
 });
 document.addEventListener("DOMContentLoaded", function () {
   const formLogin2 = document.getElementById("form_login");
@@ -100,29 +100,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-  
+
 
   const formLogin2 = document.getElementById("form_login");
 
 
 
 
-  formLogin2.style.display = "none"; 
+  formLogin2.style.display = "none";
 
 
   const open_form = document.getElementById("open_form");
   if (open_form) {
-      open_form.addEventListener("click", () => {
-          formLogin2.style.display = "block";
-      });
+    open_form.addEventListener("click", () => {
+      formLogin2.style.display = "block";
+    });
   } else {
-      console.error("open_form button not found");
+    console.error("open_form button not found");
   }
 
   document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-          formLogin2.style.display = "none";
-      }
+    if (event.target && event.target.id === "close_btn") {
+      formLogin2.style.display = "none";
+    }
   });
 });
 
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function openMenu() {
   const menu = document.querySelector('.bars-open');
   menu.classList.toggle('open');
-  
+
   menu.classList.remove('close');
 }
 
@@ -149,23 +149,120 @@ close_bars.addEventListener('click', () => {
 
 
 
+const registerButton = document.querySelector('#form_register .login-btn');
 
-let form_x=document.getElementById('form_x')
-form_x.addEventListener('click', ()=>{
-  const formLogin2 = document.getElementById("form_login").style.display='none' 
-const form_register=document.getElementById('form_register').style.display="block"
+registerButton.addEventListener('click', (e) => {
+  e.preventDefault();
 
-})
+  const name = document.getElementById("login-name").value;
+  const surname = document.getElementById("login-surname").value;
+  const mobile = document.getElementById("login-mobile").value;
+  const email = document.querySelector('#form_register #login-email').value;
+  const password = document.querySelectorAll('#form_register input[name="password"]')[0].value;
+  const repeatPassword = document.querySelectorAll('#form_register input[name="password"]')[1].value;
 
+  if (password !== repeatPassword) {
+    alert("Şifrələr uyğun gəlmir!");
+    return;
+  }
 
+  const user = {
+    name,
+    surname,
+    mobile,
+    email,
+    password
+  };
 
-const form_register=document.getElementById('form_register')
+  // Məlumatı yadda saxla
+  localStorage.setItem("user", JSON.stringify(user));
 
-const close_btn=document.getElementById('close_btn2')
+  // Form dəyişdir
+  document.getElementById("form_register").style.display = "none";
+  document.getElementById("form_login").style.display = "block";
 
-close_btn.addEventListener('click', ()=>{
-  form_register.style.display="none"
-})
+  // Giriş formasını doldur
+  fillLoginFormFromStorage();
+
+  // Menüdə istifadəçi adını göstər (ikon YOXDUR)
+  const userLi = document.getElementById("userLi");
+  if (userLi) {
+    const userLink = userLi.querySelector("a");
+    if (userLink) {
+      userLink.textContent = user.name;
+    }
+  }
+});
+
+// Giriş formunu dolduran funksiya
+function fillLoginFormFromStorage() {
+  const userData = localStorage.getItem("user");
+  if (userData) {
+    const user = JSON.parse(userData);
+    document.querySelector('#form_login #login-email').value = user.email || '';
+    document.querySelector('#form_login input[name="password"]').value = user.password || '';
+  }
+}
+
+// Qeydiyyat formasına keçid
+let form_x = document.getElementById('form_x');
+form_x.addEventListener('click', () => {
+  document.getElementById("form_login").style.display = 'none';
+  document.getElementById("form_register").style.display = "block";
+});
+
+// Qeydiyyat formasını bağlama
+const close_btn = document.getElementById('close_btn2');
+close_btn.addEventListener('click', () => {
+  document.getElementById('form_register').style.display = "none";
+});
+
+// Giriş düyməsi
+const loginButton = document.querySelector('#form_login .login-btn');
+
+loginButton.addEventListener('click', (e) => {
+  e.preventDefault();
+
+  const email = document.querySelector('#form_login #login-email').value;
+  const password = document.querySelector('#form_login input[name="password"]').value;
+
+  const userData = localStorage.getItem("user");
+
+  if (!userData) {
+    alert("Zəhmət olmasa qeydiyyatdan keçin!");
+    return;
+  }
+
+  const user = JSON.parse(userData);
+
+  if (email === user.email && password === user.password) {
+    alert("Uğurla daxil oldunuz!");
+
+    document.getElementById("form_login").style.display = "none";
+
+    const welcomeDiv = document.getElementById("userWelcome");
+    welcomeDiv.textContent = `Xoş gəldin, ${user.name}!`;
+    welcomeDiv.style.display = "block";
+
+    const userDisplay = document.getElementById("userDisplay");
+    if (userDisplay) {
+      userDisplay.textContent = user.name;
+    }
+
+    // Menüdə istifadəçi adını göstər (ikon YOXDUR)
+    const userLi = document.getElementById("userLi");
+    if (userLi) {
+      const userLink = userLi.querySelector("a");
+      if (userLink) {
+        userLink.textContent = user.name;
+      }
+    }
+
+  } else {
+    alert("E-poçt və ya şifrə yanlışdır!");
+  }
+});
+
 
 
 
@@ -197,7 +294,7 @@ function createAutoSlider(cartContainer, leftButton, rightButton) {
       if (cartContainer.scrollLeft >= cartContainer.scrollWidth / 2) {
         cartContainer.scrollLeft -= cartContainer.scrollWidth / 2;
       }
-    }, 2000); 
+    }, 2000);
   }
 
 
@@ -207,11 +304,11 @@ function createAutoSlider(cartContainer, leftButton, rightButton) {
   leftButton.addEventListener("click", () => {
     clearInterval(slideInterval);
     scrollLeftSmoothly();
-    startAutoSlideshow(); 
+    startAutoSlideshow();
   });
 
   rightButton.addEventListener("click", () => {
-    clearInterval(slideInterval); 
+    clearInterval(slideInterval);
     scrollRightSmoothly();
     startAutoSlideshow();
   });
@@ -273,14 +370,14 @@ fetch("Data/cartItem1.json")
             <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
         </div>
       `;
- const cartLink = cartDiv.querySelector(".cart-link");
+      const cartLink = cartDiv.querySelector(".cart-link");
       cartLink.addEventListener("click", () => {
         localStorage.setItem("selectedCartItem", JSON.stringify(item));
         window.location.href = "cart.html";
       });
-      
-      
-     
+
+
+
       createAutoSlider(cartContainer, leftButton, rightButton);
       cartContainer.appendChild(cartDiv);
     });
@@ -299,7 +396,7 @@ fetch("Data/cartItem1.json")
     function scrollRightSmoothly() {
       cartContainer.scrollLeft += scrollAmount;
 
-     
+
       if (cartContainer.scrollLeft >= cartContainer.scrollWidth / 2) {
         cartContainer.scrollLeft -= cartContainer.scrollWidth / 2;
       }
@@ -344,7 +441,7 @@ fetch("Data/cartItem2.json")
         window.location.href = "cart.html";
       });
       createAutoSlider(cartContainer2, leftButton2, rightButton2);
-      const scrollAmount = 320; 
+      const scrollAmount = 320;
 
       function scrollLeftSmoothly() {
         cartContainer2.scrollLeft -= scrollAmount;
@@ -353,7 +450,7 @@ fetch("Data/cartItem2.json")
           cartContainer2.scrollLeft += cartContainer2.scrollWidth / 2;
         }
       }
-  
+
       function scrollRightSmoothly() {
         cartContainer2.scrollLeft += scrollAmount;
 
@@ -361,7 +458,7 @@ fetch("Data/cartItem2.json")
           cartContainer2.scrollLeft -= cartContainer2.scrollWidth / 2;
         }
       }
-  
+
       leftButton2.addEventListener("click", scrollLeftSmoothly);
       rightButton2.addEventListener("click", scrollRightSmoothly);
       cartContainer2.appendChild(cartDiv);
@@ -404,7 +501,7 @@ fetch("Data/cartItem3.json")
       `;
 
 
-      const scrollAmount = 320; 
+      const scrollAmount = 320;
 
       function scrollLeftSmoothly() {
         cartContainer3.scrollLeft -= scrollAmount;
@@ -413,7 +510,7 @@ fetch("Data/cartItem3.json")
           cartContainer3.scrollLeft += cartContainer3.scrollWidth / 2;
         }
       }
-  
+
       function scrollRightSmoothly() {
         cartContainer3.scrollLeft += scrollAmount;
 
@@ -421,7 +518,7 @@ fetch("Data/cartItem3.json")
           cartContainer3.scrollLeft -= cartContainer3.scrollWidth / 2;
         }
       }
-  
+
       leftButton3.addEventListener("click", scrollLeftSmoothly);
       rightButton3.addEventListener("click", scrollRightSmoothly);
       cartDiv.addEventListener("click", () => {
@@ -449,23 +546,23 @@ fetch("Data/cartItem4.json")
 
       cartDiv.classList.add("image-wrapper");
       cartDiv.innerHTML = `
-      <div class="cart1-img">
-          <img src="${item.image[0]}" alt="${item.altText}" class="festival-image">
-              <img src="${item.image[1]}" alt=${item.altText}" class="cart-link2">
-      </div>
-      <div class="cart1-p">
-          <p class="p-1">${item.eventDate}</p>
-      </div>
-      <div class="cart1-a">
-          <a href="cart.html" class="cta-button">${item.price}  ₼-dan</a>
-      </div>
-      <div class="info">
-          <h3 style="margin-left: 20px;">${item.artistName}</h3>
-          <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
-      </div>
+        <div class="cart1-img">
+            <img src="${item.image[0]}" alt="${item.altText}" class="festival-image">
+                <img src="${item.image[1]}" alt=${item.altText}" class="cart-link2">
+        </div>
+        <div class="cart1-p">
+            <p class="p-1">${item.eventDate}</p>
+        </div>
+        <div class="cart1-a">
+            <a href="cart.html" class="cta-button">${item.price}  ₼-dan</a>
+        </div>
+        <div class="info">
+            <h3 style="margin-left: 20px;">${item.artistName}</h3>
+            <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
+        </div>
       `;
 
-      const scrollAmount = 320; 
+      const scrollAmount = 320;
 
       function scrollLeftSmoothly() {
         cartContainer4.scrollLeft -= scrollAmount;
@@ -474,7 +571,7 @@ fetch("Data/cartItem4.json")
           cartContainer4.scrollLeft += cartContainer4.scrollWidth / 2;
         }
       }
-  
+
       function scrollRightSmoothly() {
         cartContainer4.scrollLeft += scrollAmount;
 
@@ -482,7 +579,7 @@ fetch("Data/cartItem4.json")
           cartContainer4.scrollLeft -= cartContainer4.scrollWidth / 2;
         }
       }
-  
+
       leftButton4.addEventListener("click", scrollLeftSmoothly);
       rightButton4.addEventListener("click", scrollRightSmoothly);
 
@@ -497,9 +594,9 @@ fetch("Data/cartItem4.json")
   })
 
 
-  const cartContainer5 = document.getElementById("sec5-carts5");
-  const leftButton5 = document.querySelector(".sec5-left5");
-  const rightButton5 = document.querySelector(".sec5-right5");
+const cartContainer5 = document.getElementById("sec5-carts5");
+const leftButton5 = document.querySelector(".sec5-left5");
+const rightButton5 = document.querySelector(".sec5-right5");
 fetch("Data/cartItem5.json")
   .then((response) => {
     return response.json();
@@ -526,7 +623,7 @@ fetch("Data/cartItem5.json")
           <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
       </div>
       `;
-      const scrollAmount = 320; 
+      const scrollAmount = 320;
 
       function scrollLeftSmoothly() {
         cartContainer5.scrollLeft -= scrollAmount;
@@ -535,7 +632,7 @@ fetch("Data/cartItem5.json")
           cartContainer5.scrollLeft += cartContainer5.scrollWidth / 2;
         }
       }
-  
+
       function scrollRightSmoothly() {
         cartContainer5.scrollLeft += scrollAmount;
 
@@ -543,7 +640,7 @@ fetch("Data/cartItem5.json")
           cartContainer5.scrollLeft -= cartContainer5.scrollWidth / 2;
         }
       }
-  
+
       leftButton5.addEventListener("click", scrollLeftSmoothly);
       rightButton5.addEventListener("click", scrollRightSmoothly);
 
@@ -562,9 +659,9 @@ fetch("Data/cartItem5.json")
 
 
 
-  const cartContainer6 = document.getElementById("sec6-carts6");
-  const leftButton6 = document.querySelector(".sec6-left6");
-  const rightButton6 = document.querySelector(".sec6-right6");
+const cartContainer6 = document.getElementById("sec6-carts6");
+const leftButton6 = document.querySelector(".sec6-left6");
+const rightButton6 = document.querySelector(".sec6-right6");
 fetch("Data/cartItem6.json")
   .then((response) => {
     return response.json();
@@ -591,7 +688,7 @@ fetch("Data/cartItem6.json")
           <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
       </div>
       `;
-      const scrollAmount = 320; 
+      const scrollAmount = 320;
 
       function scrollLeftSmoothly() {
         cartContainer6.scrollLeft -= scrollAmount;
@@ -600,7 +697,7 @@ fetch("Data/cartItem6.json")
           cartContainer6.scrollLeft += cartContainer6.scrollWidth / 2;
         }
       }
-  
+
       function scrollRightSmoothly() {
         cartContainer6.scrollLeft += scrollAmount;
 
@@ -608,7 +705,7 @@ fetch("Data/cartItem6.json")
           cartContainer6.scrollLeft -= cartContainer6.scrollWidth / 2;
         }
       }
-  
+
       leftButton6.addEventListener("click", scrollLeftSmoothly);
       rightButton6.addEventListener("click", scrollRightSmoothly);
 

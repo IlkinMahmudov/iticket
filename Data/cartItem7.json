@@ -3,7 +3,7 @@
     {
         "category":"Idman",
 
-    "image": ["images/cart-92.jpg", "Images/cart-41-2.png",  "images/cart-92x.jpg"],
+    "image": ["Images/cart-92.jpg", "Images/cart-99-99.png",  "Images/cart-92x.jpg"],
     "altText": "Dream Fest Poster",
     "eventDate": "19 mart 2025",
     "eventLocation": " Sərhədçi İdman Mərkəzi",
@@ -16,7 +16,7 @@
 },
 {
     "category":"Idman",
-   "image": ["images/cart-93.jpg", "Images/cart-41-2.png", "images/cart-93x.jpg"],
+   "image": ["Images/cart-93.jpg", "Images/cart-99-99.png", "Images/cart-93x.jpg"],
     "alt": "Slide 2",
     "altText": "Sərhədçi BK - Neftçi İK",
     "eventDate": "19 mart 2025",
@@ -32,7 +32,7 @@
   {
     "category":"Idman",
 
-   "image": ["images/cart-94.jpg", "Images/cart-41-2.png", "images/cart-94x.jpg"],
+   "image": ["Images/cart-94.jpg", "Images/cart-99-99.png", "Images/cart-94x.jpg"],
     "alt": "Slide 2",
     "altText": " Bakı Olimpiya İdman Kompleksi",
     "eventDate": "20 mart 2025",
@@ -49,7 +49,7 @@
     
   {
     "category":"Idman",
-    "image": ["images/cart-95.jpg", "Images/cart-41-2.png", "images/cart-95x.jpg"],
+    "image": ["Images/cart-95.jpg", "Images/cart-99-99.png", "Images/cart-95x.jpg"],
     "altText": "Azərbaycan - Haiti",
     "eventDate": "22 mart 2025",
     "eventLocation": "Mehdi Hüseynzadə adına Sumqayıt şəhər stadionu",
@@ -63,7 +63,7 @@
   },
   {
     "category":"Idman",
-    "image": ["images/cart-96.jpg", "Images/cart-41-2.png", "images/cart-96x.jpg"],
+    "image": ["Images/cart-96.jpg", "Images/cart-99-99.png", "Images/cart-96x.jpg"],
     "altText": "Azərbaycan - Belarus",
     "eventDate": "25 mart 2025",
     "eventLocation": "Bank Respublika Arena",
@@ -77,7 +77,7 @@
   },
   {
     "category":"Idman",
-    "image": ["Images/cart-52-1.jpg", "Images/cart-41-2.png", "Images/cart-52x.jpg"],
+    "image": ["Images/cart-52-1.jpg", "Images/cart-99-99.png", "Images/cart-52x.jpg"],
     "altText": "ALT_TEXT",
     "eventDate": "28 mart 2025",
     "eventLocation": "Milli Gimnastika Arenası",
@@ -88,7 +88,7 @@
     "maxAge":"6+ / Multilingual" 
   },  {
     "category":"Idman",
-    "image": ["Images/cart-97.jpg", "Images/cart-41-2.png", "Images/cart-97x.jpg"],
+    "image": ["Images/cart-97.jpg", "Images/cart-99-99.png", "Images/cart-97x.jpg"],
     "altText": "ALT_TEXT",
     "eventDate": "29 mart 2025",
     "eventLocation": "Neftçi Arena",
@@ -100,7 +100,7 @@
   },
   {
     "category":"Idman",
-    "image": ["Images/cart-98.jpg", "Images/cart-41-2.png", "Images/cart-98x.jpg"],
+    "image": ["Images/cart-98.jpg", "Images/cart-99-99.png", "Images/cart-98x.jpg"],
     "altText": "ALT_TEXT",
     "eventDate": "29 mart 2025",
     "eventLocation": "Mehdi Hüseynzadə adına Sumqayıt şəhər stadionu",

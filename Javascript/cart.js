@@ -17,7 +17,7 @@ close_bars.addEventListener("click", () => {
   const menu = document.querySelector(".bars-open");
 
   menu.classList.toggle("close");
- 
+
   menu.classList.remove("open");
 });
 
@@ -25,45 +25,45 @@ const selectedCartItem = localStorage.getItem("selectedCartItem");
 const parseItem = selectedCartItem ? JSON.parse(selectedCartItem) : null;
 
 if (!parseItem) {
-    console.error("Səbət məlumatı tapılmadı.");
+  console.error("Səbət məlumatı tapılmadı.");
 } else {
-    const about_area = document.getElementById("about-area");
-    const about_area2 = document.getElementById("about-area2");
+  const about_area = document.getElementById("about-area");
+  const about_area2 = document.getElementById("about-area2");
 
-    about_area.textContent = parseItem.description;
-    about_area2.textContent = parseItem.maxAge;
+  about_area.textContent = parseItem.description;
+  about_area2.textContent = parseItem.maxAge;
 
-    const buttonx_1 = document.getElementById("buttonx-1");
-    const buttonx_2 = document.getElementById("buttonx-2");
+  const buttonx_1 = document.getElementById("buttonx-1");
+  const buttonx_2 = document.getElementById("buttonx-2");
 
-    if (buttonx_1 && buttonx_2) {
+  if (buttonx_1 && buttonx_2) {
 
-        buttonx_1.classList.add("on");
+    buttonx_1.classList.add("on");
 
-        buttonx_1.addEventListener("click", () => {
-            buttonx_1.classList.add("on");
-            buttonx_2.classList.remove("on");
-            about_area.style.display = "block";
-            about_area2.style.display = "none";
-            about_area.textContent = parseItem.description;
-        });
+    buttonx_1.addEventListener("click", () => {
+      buttonx_1.classList.add("on");
+      buttonx_2.classList.remove("on");
+      about_area.style.display = "block";
+      about_area2.style.display = "none";
+      about_area.textContent = parseItem.description;
+    });
 
-        buttonx_2.addEventListener("click", () => {
-            buttonx_2.classList.add("on");
-            buttonx_1.classList.remove("on");
-            about_area.style.display = "none";
-            about_area2.style.display = "block";
-            about_area2.textContent = parseItem.maxAge;
-        });
-    }
+    buttonx_2.addEventListener("click", () => {
+      buttonx_2.classList.add("on");
+      buttonx_1.classList.remove("on");
+      about_area.style.display = "none";
+      about_area2.style.display = "block";
+      about_area2.textContent = parseItem.maxAge;
+    });
+  }
 }
 
 
 if (!parseItem) {
   console.error("Səbət məlumatı tapılmadı.");
 } else {
-  const about_area3= document.getElementById("about-area3");
-  const about_area4= document.getElementById("about-area2-2");
+  const about_area3 = document.getElementById("about-area3");
+  const about_area4 = document.getElementById("about-area2-2");
 
   about_area3.textContent = parseItem.description;
   about_area4.textContent = parseItem.maxAge;
@@ -73,11 +73,11 @@ if (!parseItem) {
 
   buttonx_1_1.classList.add("on");
   buttonx_2_2.classList.add("on");
-   
 
-          about_area3.textContent = parseItem.description;
-          about_area4.textContent = parseItem.maxAge;
-    
+
+  about_area3.textContent = parseItem.description;
+  about_area4.textContent = parseItem.maxAge;
+
 }
 
 
@@ -102,7 +102,6 @@ document.getElementById("heartButton").addEventListener("click", function () {
   this.classList.toggle("active");
   spinnerOverlay.style.display = "flex";
 
-  // Seçilmiş məhsulu götürürük
   const selectedCartItem = localStorage.getItem("selectedCartItem");
 
   if (!selectedCartItem) {
@@ -112,14 +111,14 @@ document.getElementById("heartButton").addEventListener("click", function () {
 
   const parseItem = JSON.parse(selectedCartItem);
 
-  // **Biletlərə ayrıca əlavə edirik**
+
   let biletlər = JSON.parse(localStorage.getItem("biletlər")) || [];
   biletlər.push(parseItem);
   localStorage.setItem("biletlər", JSON.stringify(biletlər));
 
-  // **Favoritlərə ayrıca əlavə edirik**
+
   let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
-  
+
   if (!favorites.some(fav => fav.id === parseItem.id)) {
     favorites.push(parseItem);
   }
@@ -138,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const share_box = document.getElementById("share_box");
 
   if (share && closebox && share_box) {
-   
+
     share.addEventListener("click", () => {
       share_box.style.display = "block";
     });
@@ -170,43 +169,67 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-  const formLogin2 = document.getElementById("form_login");
+function fillLoginFormFromStorage() {
+  const userData = localStorage.getItem("user");
+  if (userData) {
+    const user = JSON.parse(userData);
+    document.querySelector('#form_login #login-email').value = user.email || '';
+    document.querySelector('#form_login input[name="password"]').value = user.password || '';
+  }
+}
 
-  formLogin2.style.display = "none";
 
-  const open_form2 = document.getElementById("open_form2");
-  if (open_form2) {
-    open_form2.addEventListener("click", () => {
-      formLogin2.style.display = "block";
-    });
-  } else {
-    console.error("open_form button not found");
+let form_x = document.getElementById('form_x');
+form_x.addEventListener('click', () => {
+  document.getElementById("form_login").style.display = 'none';
+  document.getElementById("form_register").style.display = "block";
+});
+
+const close_btn = document.getElementById('close_btn2');
+close_btn.addEventListener('click', () => {
+  document.getElementById('form_register').style.display = "none";
+});
+
+
+
+const loginButton = document.querySelector('#form_login .login-btn');
+
+loginButton.addEventListener('click', (e) => {
+  e.preventDefault();
+
+  const email = document.querySelector('#form_login #login-email').value;
+  const password = document.querySelector('#form_login input[name="password"]').value;
+
+  const userData = localStorage.getItem("user");
+
+  if (!userData) {
+    alert("Zəhmət olmasa qeydiyyatdan keçin!");
+    return;
   }
 
-  document.addEventListener("click", (event) => {
-    if (event.target && event.target.id === "close_btn") {
-      formLogin2.style.display = "none";
+  const user = JSON.parse(userData);
+
+  if (email === user.email && password === user.password) {
+    alert("Uğurla daxil oldunuz!");
+
+    document.getElementById("form_login").style.display = "none";
+
+
+    const welcomeDiv = document.getElementById("userWelcome");
+    welcomeDiv.textContent = `Xoş gəldin, ${user.name}!`;
+    welcomeDiv.style.display = "block";
+
+
+    const userDisplay = document.getElementById("userDisplay");
+    if (userDisplay) {
+      userDisplay.textContent = user.name;
     }
-  });
+
+  } else {
+    alert("E-poçt və ya şifrə yanlışdır!");
+  }
 });
 
-let form_x = document.getElementById("form_x");
-form_x.addEventListener("click", () => {
-  const formLogin2 = (document.getElementById("form_login").style.display =
-    "none");
-  const form_register = (document.getElementById(
-    "form_register"
-  ).style.display = "block");
-});
-
-const form_register = document.getElementById("form_register");
-
-const close_btn = document.getElementById("close_btn2");
-
-close_btn.addEventListener("click", () => {
-  form_register.style.display = "none";
-});
 
 const eventCard = document.querySelector(".event-description");
 eventCard.innerHTML = `
@@ -252,7 +275,7 @@ event_button.addEventListener("click", () => {
 
   // `sebet`-i oxuyub array kimi yoxlayırıq
   let sebet = JSON.parse(localStorage.getItem("sebet"));
-  
+
   // Əgər `sebet` null və ya qeyri-massivdirsə, boş array kimi götür
   if (!Array.isArray(sebet)) {
     sebet = [];
@@ -275,11 +298,22 @@ event_button.addEventListener("click", () => {
 
 
 document.getElementById("price").addEventListener("click", function (e) {
-  e.preventDefault(); 
+  e.preventDefault();
 
   const targetId = e.currentTarget.getAttribute("data-target");
   const targetElement = document.getElementById(targetId);
   targetElement.scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelectorAll('.flex-item[data-target]').forEach(function (item) {
+  item.addEventListener("click", function () {
+    const targetId2 = this.getAttribute("data-target");
+    const targetElement2 = document.getElementById(targetId2);
+
+    if (targetElement2) {
+      targetElement2.scrollIntoView({ behavior: "smooth" });
+    }
+  });
 });
 
 
@@ -288,12 +322,12 @@ function Get_Data(fethc_json) {
     .then((response) => response.json())
     .then((card) => {
       const relate_data = card.cartItems.slice(1, 7);
-      const event_cards= document.querySelector(".event_cards")
+      const event_cards = document.querySelector(".event_cards")
 
-        relate_data.forEach((item) => {
-          const cartDiv = document.createElement("div");
-          cartDiv.classList.add("image-wrapper");
-          cartDiv.innerHTML = `
+      relate_data.forEach((item) => {
+        const cartDiv = document.createElement("div");
+        cartDiv.classList.add("image-wrapper");
+        cartDiv.innerHTML = `
     <div class="cart2-img">
         <img src="${item.image[0]}" alt="${item.altText}" class="festival-image">
           <img src="${item.image[1]}" alt=${item.altText}" class="cart-link2">
@@ -310,53 +344,53 @@ function Get_Data(fethc_json) {
         <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
     </div>
     `
-    ;
+          ;
 
-          cartDiv.addEventListener("click", () => {
-            localStorage.setItem("selectedCartItem", JSON.stringify(item));
-            window.location.href = "cart.html";
-          });
-          event_cards.appendChild(cartDiv);
+        cartDiv.addEventListener("click", () => {
+          localStorage.setItem("selectedCartItem", JSON.stringify(item));
+          window.location.href = "cart.html";
         });
-      
+        event_cards.appendChild(cartDiv);
+      });
+
     });
 
-  }
-  console.log(parseItem.category)
-  if(parseItem.category === "Populyar tədbirlər"){
-    Get_Data("Data/cartItem1.json")
-    console.log("true")
-    }
+}
+console.log(parseItem.category)
+if (parseItem.category === "Populyar tədbirlər") {
+  Get_Data("Data/cartItem1.json")
+  console.log("true")
+}
 
 
-  else if(parseItem.category === "Turizm"){
-      Get_Data("Data/cartItem2.json")
-      console.log("true")
-      }
-
-      
-  else if(parseItem.category === "Tamaşalar"){
-    Get_Data("Data/cartItem3.json")
-    console.log("true")
-    }
-
-    else if(parseItem.category === "Uşaqlar"){
-      Get_Data("Data/cartItem4.json")
-      console.log("true")
-      }
+else if (parseItem.category === "Turizm") {
+  Get_Data("Data/cartItem2.json")
+  console.log("true")
+}
 
 
-      else if(parseItem.category === "Yenilik"){
-        Get_Data("Data/cartItem5.json")
-        console.log("true")
-        }
+else if (parseItem.category === "Tamaşalar") {
+  Get_Data("Data/cartItem3.json")
+  console.log("true")
+}
 
-        else if(parseItem.category === "Həftəsonları"){
-          Get_Data("Data/cartItem6.json")
-          console.log("true")
-          }
-          else if(parseItem.category === "Idman"){
-            Get_Data("Data/cartItem7.json")
-            console.log("true")
-            }
+else if (parseItem.category === "Uşaqlar") {
+  Get_Data("Data/cartItem4.json")
+  console.log("true")
+}
+
+
+else if (parseItem.category === "Yenilik") {
+  Get_Data("Data/cartItem5.json")
+  console.log("true")
+}
+
+else if (parseItem.category === "Həftəsonları") {
+  Get_Data("Data/cartItem6.json")
+  console.log("true")
+}
+else if (parseItem.category === "Idman") {
+  Get_Data("Data/cartItem7.json")
+  console.log("true")
+}
 

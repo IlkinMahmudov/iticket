@@ -1,7 +1,7 @@
 {
     "cartItems": [
       { "category":"Turizm",
-        "image": ["Images/cart-12.jpg", "Images/cart-41-2.png", "Images/cart-12x.jpg"],
+        "image": ["Images/cart-12.jpg", "Images/cart-99-99.png", "Images/cart-12x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Lahıc Tarix - Diyarşünaslıq",
@@ -13,7 +13,7 @@
         
       },
       { "category":"Turizm",
-        "image": ["Images/cart-13.jpg", "Images/cart-41-2.png", "Images/cart-13x.jpg"],
+        "image": ["Images/cart-13.jpg", "Images/cart-99-99.png", "Images/cart-13x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Diri Baba türbəsi",
@@ -25,7 +25,7 @@
       },
       {
         "category":"Turizm",
-        "image": ["Images/cart-15.jpg", "Images/cart-41-2.png", "Images/cart-14x.jpg"],
+        "image": ["Images/cart-15.jpg", "Images/cart-99-99.png", "Images/cart-14x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Şuşa Şəhəri",
@@ -56,7 +56,7 @@
       },
       {
         "category":"Turizm",
-        "image": ["Images/cart-17.jpg", "Images/cart-41-2.png", "Images/cart-16x.jpg"],
+        "image": ["Images/cart-17.jpg", "Images/cart-99-99.png", "Images/cart-16x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Atəşgah məbədi",
@@ -68,7 +68,7 @@
       },
       {
         "category":"Turizm",
-        "image": ["Images/cart-18.jpg", "Images/cart-41-2.png", "Images/cart-18x.jpg"],
+        "image": ["Images/cart-18.jpg", "Images/cart-99-99.png", "Images/cart-18x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Yanar dağ",
@@ -80,7 +80,7 @@
       },
       {
         "category":"Turizm",
-        "image": ["Images/carrt-19.jpg", "Images/cart-41-2.png", "Images/cart-19x.jpg"],
+        "image": ["Images/carrt-19.jpg", "Images/cart-99-99.png", "Images/cart-19x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Yanardağ & Atəşgah",
@@ -92,7 +92,7 @@
       },
       {
         "category":"Turizm",
-        "image": ["Images/cart-20.jpg", "Images/cart-41-2.png",  "Images/cart-20x.jpg"],
+        "image": ["Images/cart-20.jpg", "Images/cart-99-99.png",  "Images/cart-20x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Şəkixanovlar evi",
@@ -104,7 +104,7 @@
       },
       {
         "category":"Turizm",
-        "image": ["Images/cart-21.jpg", "Images/cart-41-2.png", "Images/cart-21x.jpg"],
+        "image": ["Images/cart-21.jpg", "Images/cart-99-99.png", "Images/cart-21x.jpg"],
         "altText": "Dream Fest Poster",
         "eventDate": "08 fevral 2025",
         "eventLocation": "Kiş Alban Məbədi",

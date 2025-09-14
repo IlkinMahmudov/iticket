@@ -24,86 +24,129 @@ close_bars.addEventListener("click", () => {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    const formLogin2 = document.getElementById("form_login");
-  
-    formLogin2.style.display = "none";
-  
-    const open_form = document.getElementById("open_form");
-    if (open_form) {
-      open_form.addEventListener("click", () => {
-        formLogin2.style.display = "block";
-      });
-    } else {
-      console.error("open_form button not found");
-    }
-  
-    document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-        formLogin2.style.display = "none";
-      }
-    });
-  });
-  
-  document.addEventListener("DOMContentLoaded", function () {
-    const formLogin2 = document.getElementById("form_login");
-  
-    formLogin2.style.display = "none";
-  
-    const open_form2 = document.getElementById("open_form2");
-    if (open_form2) {
-      open_form2.addEventListener("click", () => {
-        formLogin2.style.display = "block";
-      });
-    } else {
-      console.error("open_form button not found");
-    }
-  
-    document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-        formLogin2.style.display = "none";
-      }
-    });
-  });
-  
-  let form_x = document.getElementById("form_x");
-  form_x.addEventListener("click", () => {
-    const formLogin2 = (document.getElementById("form_login").style.display =
-      "none");
-    const form_register = (document.getElementById(
-      "form_register"
-    ).style.display = "block");
-  });
-  
-  const form_register = document.getElementById("form_register");
-  
-  const close_btn = document.getElementById("close_btn2");
-  
-  close_btn.addEventListener("click", () => {
-    form_register.style.display = "none";
-  });
+  const formLogin2 = document.getElementById("form_login");
 
-  let currentItem = 1; 
-  let start = 0;
-  let step = 5; 
-  const button_event = document.getElementById("button-event");
-  const spinner = document.querySelector(".spinner");
-  
-  function Get_Data(fethc_json, slice_start, slice_end) {
-      button_event.innerText = "";
-      spinner.style.display = "inline-block";
-      button_event.disabled = true;
-  
-      fetch(fethc_json)
-          .then((response) => response.json())
-          .then((card) => {
-              const relate_data = card.cartItems.slice(slice_start, slice_end);
-              const events = document.getElementById("event-carts");
-  
-              setTimeout(() => {
-                  relate_data.forEach((item) => {
-                      const cartDiv = document.createElement("div");
-                      cartDiv.classList.add("image-wrapper");
-                      cartDiv.innerHTML = `
+  formLogin2.style.display = "none";
+
+  const open_form = document.getElementById("open_form");
+  if (open_form) {
+    open_form.addEventListener("click", () => {
+      formLogin2.style.display = "block";
+    });
+  } else {
+    console.error("open_form button not found");
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target && event.target.id === "close_btn") {
+      formLogin2.style.display = "none";
+    }
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const formLogin2 = document.getElementById("form_login");
+
+  formLogin2.style.display = "none";
+
+  const open_form2 = document.getElementById("open_form2");
+  if (open_form2) {
+    open_form2.addEventListener("click", () => {
+      formLogin2.style.display = "block";
+    });
+  } else {
+    console.error("open_form button not found");
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target && event.target.id === "close_btn") {
+      formLogin2.style.display = "none";
+    }
+  });
+});
+
+function fillLoginFormFromStorage() {
+  const userData = localStorage.getItem("user");
+  if (userData) {
+    const user = JSON.parse(userData);
+    document.querySelector('#form_login #login-email').value = user.email || '';
+    document.querySelector('#form_login input[name="password"]').value = user.password || '';
+  }
+}
+
+
+let form_x = document.getElementById('form_x');
+form_x.addEventListener('click', () => {
+  document.getElementById("form_login").style.display = 'none';
+  document.getElementById("form_register").style.display = "block";
+});
+
+const close_btn = document.getElementById('close_btn2');
+close_btn.addEventListener('click', () => {
+  document.getElementById('form_register').style.display = "none";
+});
+
+
+
+const loginButton = document.querySelector('#form_login .login-btn');
+
+loginButton.addEventListener('click', (e) => {
+  e.preventDefault();
+
+  const email = document.querySelector('#form_login #login-email').value;
+  const password = document.querySelector('#form_login input[name="password"]').value;
+
+  const userData = localStorage.getItem("user");
+
+  if (!userData) {
+    alert("Zəhmət olmasa qeydiyyatdan keçin!");
+    return;
+  }
+
+  const user = JSON.parse(userData);
+
+  if (email === user.email && password === user.password) {
+    alert("Uğurla daxil oldunuz!");
+
+    document.getElementById("form_login").style.display = "none";
+
+
+    const welcomeDiv = document.getElementById("userWelcome");
+    welcomeDiv.textContent = `Xoş gəldin, ${user.name}!`;
+    welcomeDiv.style.display = "block";
+
+
+    const userDisplay = document.getElementById("userDisplay");
+    if (userDisplay) {
+      userDisplay.textContent = user.name;
+    }
+
+  } else {
+    alert("E-poçt və ya şifrə yanlışdır!");
+  }
+});
+let currentItem = 1;
+let start = 0;
+let step = 5;
+const button_event = document.getElementById("button-event");
+const spinner = document.querySelector(".spinner");
+
+function Get_Data(fethc_json, slice_start, slice_end) {
+  button_event.innerText = "";
+  spinner.style.display = "inline-block";
+  button_event.disabled = true;
+
+  fetch(fethc_json)
+    .then((response) => response.json())
+    .then((card) => {
+      const relate_data = card.cartItems.slice(slice_start, slice_end);
+      const events = document.getElementById("event-carts");
+
+      setTimeout(() => {
+        relate_data.forEach((item) => {
+          const cartDiv = document.createElement("div");
+          cartDiv.classList.add("image-wrapper");
+          cartDiv.innerHTML = `
                           <div class="cart2-img">
                               <img src="${item.image[0]}" alt="${item.altText}" class="festival-image">
                               <img src="${item.image[1]}" alt="${item.altText}" class="cart-link2">
@@ -119,46 +162,48 @@ document.addEventListener("DOMContentLoaded", function () {
                               <p style="font-size: 13px; margin-left: 20px; opacity: 0.7;">${item.fullDateLocation}</p>
                           </div>
                       `;
-  
-                      cartDiv.addEventListener("click", () => {
-                          localStorage.setItem("selectedCartItem", JSON.stringify(item));
-                          window.location.href = "cart.html";
-                      });
-  
-                      events.appendChild(cartDiv);
-                  });
-  
-                  button_event.innerText = "Daha Çox";
-                  spinner.style.display = "none";
-                  button_event.disabled = false;
-  
-              
-                  if (slice_end >= card.cartItems.length) {
 
-                      currentItem++;
-                      if (currentItem <= 7) { 
-                          start = 0; 
-                          Get_Data(`Data/cartItem${currentItem}.json`, start, start + step);
-                      } else {
-                          button_event.style.display = "none"; 
-                      }
-                  }
-              }, 1000);
-          })
-          .catch(error => {
-              console.error("Veri çekme hatası:", error);
-              button_event.innerText = "";
-              spinner.style.display = "none";
-              button_event.disabled = false;
+          cartDiv.addEventListener("click", () => {
+            localStorage.setItem("selectedCartItem", JSON.stringify(item));
+            window.location.href = "cart.html";
           });
-  }
-  
 
-  Get_Data("Data/cartItem1.json", start, start + step);
-  
+          events.appendChild(cartDiv);
+        });
 
-  button_event.addEventListener("click", () => {
-      start = start + step; 
-      Get_Data(`Data/cartItem${currentItem}.json`, start, start + step);
-  });
-  
+        button_event.innerText = "Daha Çox";
+        spinner.style.display = "none";
+        button_event.disabled = false;
+
+
+        if (slice_end >= card.cartItems.length) {
+
+          currentItem++;
+          if (currentItem <= 7) {
+            start = 0;
+            Get_Data(`Data/cartItem${currentItem}.json`, start, start + step);
+          } else {
+            button_event.style.display = "none";
+          }
+        }
+      }, 1000);
+    })
+    .catch(error => {
+      console.error("Veri çekme hatası:", error);
+      button_event.innerText = "";
+      spinner.style.display = "none";
+      button_event.disabled = false;
+    });
+}
+
+
+Get_Data("Data/cartItem1.json", start, start + step);
+
+
+button_event.addEventListener("click", () => {
+  start = start + step;
+  Get_Data(`Data/cartItem${currentItem}.json`, start, start + step);
+});
+
+
+

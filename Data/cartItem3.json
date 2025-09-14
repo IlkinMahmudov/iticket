@@ -2,7 +2,7 @@
     "cartItems": [
       {
         "category":"Tamaşalar",
-        "image": ["Images/cart-23.jpg", "Images/cart-41-2.png","Images/cart-23x.jpg"],
+        "image": ["Images/cart-23.jpg", "Images/cart-99-99.png","Images/cart-23x.jpg"],
         "altText": "Sergey Bezrukov - \"Хулиган. Исповедь\" Poster",
         "eventDate": "17 oktyabr 2025",
         "eventLocation": "Heydər Əliyev Sarayı",
@@ -27,7 +27,7 @@
       },
       {
         "category":"Tamaşalar",
-        "image": ["Images/cart-25.jpg", "Images/cart-41-2.png", "Images/cart-25x.jpg"],
+        "image": ["Images/cart-25.jpg", "Images/cart-99-99.png", "Images/cart-25x.jpg"],
         "altText": "Love is... Poster",
         "eventDate": "27 fevral 2025",
         "eventLocation": "Teatr O2",
@@ -53,7 +53,7 @@
       },
       {
         "category":"Tamaşalar",
-        "image": ["Images/cart-27.jpg",  "Images/cart-41-2.png", "Images/cart-27x.jpg"],
+        "image": ["Images/cart-27.jpg",  "Images/cart-99-99.png", "Images/cart-27x.jpg"],
         "altText": "Гамлет Poster",
         "eventDate": "07 mart 2025",
         "eventLocation": "Akademik Rus Dram Teatrı",

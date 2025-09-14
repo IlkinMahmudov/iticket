@@ -1,273 +1,246 @@
-const drop_open = document.getElementById("drop-open");
-const drop_menu = document.getElementById("dropdown-menu");
-
-drop_open.addEventListener("click", () => {
-  drop_menu.classList.toggle("open");
-});
-
-function openMenu() {
-  const menu = document.querySelector(".bars-open");
-  menu.classList.toggle("open");
-
-  menu.classList.remove("close");
-}
-
-
-const close_bars = document.getElementById("bars-close");
-close_bars.addEventListener("click", () => {
-  const menu = document.querySelector(".bars-open");
-
-  menu.classList.toggle("close");
-
-  menu.classList.remove("open");
-});
-
-
 document.addEventListener("DOMContentLoaded", function () {
-    const formLogin2 = document.getElementById("form_login");
-  
-    formLogin2.style.display = "none";
-  
-    const open_form = document.getElementById("open_form");
-    if (open_form) {
-      open_form.addEventListener("click", () => {
-        formLogin2.style.display = "block";
-      });
-    } else {
-      console.error("open_form button not found");
-    }
-  
-    document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-        formLogin2.style.display = "none";
-      }
+  // === Dropdown ===
+  const drop_open = document.getElementById("drop-open");
+  const drop_menu = document.getElementById("dropdown-menu");
+  if (drop_open) {
+    drop_open.addEventListener("click", () => {
+      drop_menu.classList.toggle("open");
     });
-  });
-  
-  document.addEventListener("DOMContentLoaded", function () {
-    const formLogin2 = document.getElementById("form_login");
-  
-    formLogin2.style.display = "none";
-  
-    const open_form2 = document.getElementById("open_form2");
-    if (open_form2) {
-      open_form2.addEventListener("click", () => {
-        formLogin2.style.display = "block";
-      });
-    } else {
-      console.error("open_form button not found");
-    }
-  
-    document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-        formLogin2.style.display = "none";
-      }
+  }
+
+  // === Mobil Menü Açılma/Qapanma ===
+  function openMenu() {
+    const menu = document.querySelector(".bars-open");
+    menu.classList.toggle("open");
+    menu.classList.remove("close");
+  }
+
+  const close_bars = document.getElementById("bars-close");
+  if (close_bars) {
+    close_bars.addEventListener("click", () => {
+      const menu = document.querySelector(".bars-open");
+      menu.classList.toggle("close");
+      menu.classList.remove("open");
     });
-  });
-  
-  let form_x = document.getElementById("form_x");
-  form_x.addEventListener("click", () => {
-    const formLogin2 = (document.getElementById("form_login").style.display =
-      "none");
-    const form_register = (document.getElementById(
-      "form_register"
-    ).style.display = "block");
-  });
-  
-  const form_register = document.getElementById("form_register");
-  
-  const close_btn = document.getElementById("close_btn2");
-  
-  close_btn.addEventListener("click", () => {
-    form_register.style.display = "none";
-  });
+  }
 
-  const top_column = document.getElementById("top-column");
+  // === Form Açılma / Qapanma ===
+  const formLogin2 = document.getElementById("form_login");
+  const open_form = document.getElementById("open_form");
+  const open_form2 = document.getElementById("open_form2");
+  const close_btn = document.getElementById("close_btn");
+  const close_btn2 = document.getElementById("close_btn2");
+  const form_x = document.getElementById("form_x");
 
-  // Səbət bölməsini yaradırıq
-  const secContent = document.createElement("div");
-  secContent.className = "sec-content";
-  
-  // Başlıq əlavə edirik
-  const heading = document.createElement("h2");
-  heading.textContent = "Səbət";
-  secContent.appendChild(heading);
-  
-  // Timer konteyneri
-  const timerContainer = document.createElement("div");
-  timerContainer.className = "timer-container";
-  
- // Sarı xətt (timer-line)
-const timerLine = document.createElement("div");
-timerLine.className = "timer-line";
-timerLine.id = "line";
+  if (formLogin2) formLogin2.style.display = "none";
+  if (open_form) open_form.addEventListener("click", () => formLogin2.style.display = "block");
+  if (open_form2) open_form2.addEventListener("click", () => formLogin2.style.display = "block");
+  if (close_btn) close_btn.addEventListener("click", () => formLogin2.style.display = "none");
+  if (form_x) {
+    form_x.addEventListener("click", () => {
+      formLogin2.style.display = "none";
+      const form_register = document.getElementById("form_register");
+      if (form_register) form_register.style.display = "block";
+    });
+  }
+  if (close_btn2) {
+    const form_register = document.getElementById("form_register");
+    close_btn2.addEventListener("click", () => {
+      if (form_register) form_register.style.display = "none";
+    });
+  }
 
-// Sarı nöqtə (timer-dot)
-const timerDot = document.createElement("div");
-timerDot.className = "timer-dot";
-timerDot.id = "dot";
-timerLine.appendChild(timerDot);
-
-// Zaman göstəricisi
-const timerTime = document.createElement("div");
-timerTime.className = "timer-time";
-timerTime.id = "time";
-timerTime.textContent = "15:00";
-
-// Timer konteynerinə əlavə edirik
-timerContainer.appendChild(timerLine);
-timerContainer.appendChild(timerTime);
-secContent.appendChild(timerContainer);
-
-  
-  top_column.appendChild(secContent);
-  
-
-let timeLeft = 900; 
-const totalTime = 900;
-
-function startTimer() {
-  const interval = setInterval(() => {
-    if (timeLeft <= 0) {
-      clearInterval(interval);
-      timerTime.textContent = "00:00";
-      timerLine.style.width = "100%";
-      timerDot.style.left = "100%";
-      
-
-      sebet = [];
-      localStorage.setItem("sebet", JSON.stringify(sebet)); 
-      eventCarts.innerHTML = ''; // Kartları HTML-dən silirik
-      totalLabel.textContent = '0 ₼'; // Ümumi qiyməti yeniləyirik
-
-      // Çatdırılma metodlarını gizlədirik
-      if (formArea) formArea.style.display = "none";
-      if (warning_cart) warning_cart.style.display = "flex";
-      if (shopMethod) shopMethod.style.display = "none";
-      if (secContent) secContent.style.display = "none";
+  function fillLoginFormFromStorage() {
+    const userData = localStorage.getItem("user");
+    if (userData) {
+      const user = JSON.parse(userData);
+      document.querySelector('#form_login #login-email').value = user.email || '';
+      document.querySelector('#form_login input[name="password"]').value = user.password || '';
+    }
+  }
 
 
+  const loginButton = document.querySelector('#form_login .login-btn');
+
+  loginButton.addEventListener('click', (e) => {
+    e.preventDefault();
+
+    const email = document.querySelector('#form_login #login-email').value;
+    const password = document.querySelector('#form_login input[name="password"]').value;
+
+    const userData = localStorage.getItem("user");
+
+    if (!userData) {
+      alert("Zəhmət olmasa qeydiyyatdan keçin!");
       return;
     }
 
-    timeLeft--;
-    updateTimer();
-  }, 1000);
-}
+    const user = JSON.parse(userData);
 
-function updateTimer() {
-  const minutes = Math.floor(timeLeft / 60);
-  const seconds = timeLeft % 60;
+    if (email === user.email && password === user.password) {
+      alert("Uğurla daxil oldunuz!");
 
-  timerTime.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      document.getElementById("form_login").style.display = "none";
 
-  const progress = ((totalTime - timeLeft) / totalTime) * 100;
-  timerLine.style.width = `${progress}%`;
-  timerDot.style.left = `calc(${progress}% - 7px)`; // Centering the dot by subtracting half the width
-}
 
-// Timer-i başladın
-startTimer();
+      const welcomeDiv = document.getElementById("userWelcome");
+      welcomeDiv.textContent = `Xoş gəldin, ${user.name}!`;
+      welcomeDiv.style.display = "block";
 
-  
 
-    const warning_cart = document.getElementById("warning-cart");
-    const eventCarts = document.getElementById("event-carts");
-    const totalLabel = document.getElementById("total-label");
-    const formArea = document.getElementById("form-area");
-    const shopMethod = document.getElementById("shop-method");
-  
-    let sebet = JSON.parse(localStorage.getItem("sebet")) || [];
-    let totalPrice = 0;
-  
+      const userDisplay = document.getElementById("userDisplay");
+      if (userDisplay) {
+        userDisplay.textContent = user.name;
+      }
 
-  
-    sebet.forEach((item, index) => {
-      const cartItem = document.createElement("div");
-      cartItem.classList.add("cart-item");
-      cartItem.innerHTML = `
-        <div class="cart-item-img">
-          <img src="${item.image?.[0] || 'default.jpg'}" class="festival-image">
-          <img src="${item.image?.[1] || 'default.jpg'}" class="cart-link2">
-        </div>
-        <div class="cart-item-content-1">
-          <h4>${item.fullDateLocation || 'Tarix yoxdur'}</h4>
-          <p>${item.artistName || 'Artist yoxdur'}</p>
-          <p>${item.maxAge || 'Yaş məhdudiyyəti yoxdur'}</p>
-        </div>
-        <div class="price-div">
-          <div class="cart-item-price">
-            <a>${item.price} ₼</a>
-            <i class="fa-solid fa-trash trash-icon" data-index="${index}"></i>
-          </div>
-        </div>
-      `;
-      
-  
-      eventCarts.appendChild(cartItem);
-      totalPrice += parseFloat(item.price || 0);
-      if (index < sebet.length - 1) {
-        const hr = document.createElement("hr");
-        eventCarts.appendChild(hr);
-        hr.classList.add("index-hr")
-    }
-    });
-  
-    
-    totalLabel.textContent = `${totalPrice} ₼`;
-  
-    // Trash-icon kliklədikdə məhsulu silirik
-    document.querySelectorAll(".trash-icon").forEach((icon) => {
-      icon.addEventListener("click", (event) => {
-        const index = event.target.getAttribute("data-index");
-        sebet.splice(index, 1);
-        localStorage.setItem("sebet", JSON.stringify(sebet));
-        location.reload();
-      });
-    });
-    
-    
-  
-    // Formu və çatdırılma metodlarını göstəririk
-    if (sebet.length > 0) {
-      if (formArea) formArea.style.display = "block";
-      if (warning_cart) warning_cart.style.display = "none";
-      if (shopMethod) shopMethod.style.display = "block";
     } else {
-      if (warning_cart) warning_cart.style.display = "flex";
-      if (shopMethod) shopMethod.style.display = "none";
+      alert("E-poçt və ya şifrə yanlışdır!");
     }
-  
-    // Çatdırılma metodlarını göstərəcək hissə
-    if (shopMethod) {
-      shopMethod.innerHTML = `
-        <div class="method-content">
-          <h2>Çatdırılma üsulunu seçin </h2>
+  });
+
+  // === Səbət Göstərimi ===
+  const warning_cart = document.getElementById("warning-cart");
+  const eventCarts = document.getElementById("event-carts");
+  const totalLabel = document.getElementById("total-label");
+  const formArea = document.getElementById("form-area");
+  const shopMethod = document.getElementById("shop-method");
+
+  let sebet = JSON.parse(localStorage.getItem("sebet")) || [];
+
+  // Quantity və Total Price hesablama
+  sebet = sebet.map(item => {
+    item.quantity = item.quantity && item.quantity > 0 ? item.quantity : 1;
+    item.unitPrice = parseFloat(item.unitPrice || item.price || 0);
+    item.totalPrice = item.unitPrice * item.quantity;
+    return item;
+  });
+  localStorage.setItem("sebet", JSON.stringify(sebet));
+
+  let totalPrice = 0;
+
+  // Səbət elementlərini HTML-ə əlavə et
+  sebet.forEach((item, index) => {
+    const cartItem = document.createElement("div");
+    cartItem.classList.add("cart-item");
+
+    cartItem.innerHTML = `
+      <div class="cart-item-img" style="position: relative;">
+        <img src="${item.image?.[0] || 'default.jpg'}" class="festival-image">
+        <img src="${item.image?.[1] || 'default.jpg'}" class="cart-link2">
+      </div>
+      <div class="cart-item-content-1">
+        <h4>${item.fullDateLocation || 'Tarix yoxdur'}</h4>
+        <p>${item.artistName || 'Artist yoxdur'}</p>
+        <p>${item.maxAge || 'Yaş məhdudiyyəti yoxdur'}</p>
+      </div>
+      <div class="buttons">
+        <button class="plus-btn" data-index="${index}">+</button>
+        <div class="quantity-badge" data-index="${index}">-</div> 
+      </div>
+      <div class="price-div">
+        <div class="cart-item-price">
+          <a>${item.totalPrice} ₼</a>
+          <i class="fa-solid fa-trash trash-icon" data-index="${index}"></i>
         </div>
-        <div class="method-cart">
-          <div class="cart-1 delivery-method" data-method="Elektron">
-            <div class="cart1-content">
-              <img src="Images/method-1.svg" alt="">
-              <p>Elektron bilet və ya vauçer</p>
-            </div>
-          </div>
-          <div class="cart-1 delivery-method" data-method="Məntəqə">
-            <div class="cart1-content">
-              <img src="Images/method-2.svg" alt="">
-              <p>Şəhərin satış məntəqələrində</p>
-            </div>
-          </div>
-        </div>
-      `;
-  
-      
+      </div>
+    `;
+
+    eventCarts.appendChild(cartItem);
+    totalPrice += item.totalPrice;
+
+    if (index < sebet.length - 1) {
+      const hr = document.createElement("hr");
+      hr.classList.add("index-hr");
+      eventCarts.appendChild(hr);
     }
-  
-  
+  });
 
-  
-  
-  
+  totalLabel.textContent = `${totalPrice.toFixed(2)} ₼`;
+
+  // === Say artırma funksiyası ===
+  function increaseQuantity(index) {
+    sebet[index].quantity += 1;
+    sebet[index].totalPrice = sebet[index].unitPrice * sebet[index].quantity;
+    localStorage.setItem("sebet", JSON.stringify(sebet));
+    location.reload();
+  }
+
+  document.querySelectorAll(".plus-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const index = e.target.getAttribute("data-index");
+      increaseQuantity(index);
+    });
+  });
+
+  document.querySelectorAll(".quantity-badge").forEach((badge) => {
+    badge.addEventListener("click", (e) => {
+      const index = e.target.getAttribute("data-index");
+      sebet[index].quantity -= 1;
+      localStorage.setItem("sebet", JSON.stringify(sebet));
+      location.reload();
+    });
+  });
 
 
-  
+  // === Məhsul Silmə ===
+  document.querySelectorAll(".trash-icon").forEach((icon) => {
+    icon.addEventListener("click", (e) => {
+      const index = e.target.getAttribute("data-index");
+      sebet.splice(index, 1);
+      localStorage.setItem("sebet", JSON.stringify(sebet));
+      location.reload();
+    });
+  });
+
+  // === Form və çatdırılma görünüşü ===
+  if (sebet.length > 0) {
+    if (formArea) formArea.style.display = "block";
+    if (warning_cart) warning_cart.style.display = "none";
+    if (shopMethod) shopMethod.style.display = "block";
+  } else {
+    if (warning_cart) warning_cart.style.display = "flex";
+    if (shopMethod) shopMethod.style.display = "none";
+  }
+
+  // === Çatdırılma üsulları ===
+  if (shopMethod) {
+    shopMethod.innerHTML = `
+      <div class="method-content">
+        <h2>Çatdırılma üsulunu seçin</h2>
+      </div>
+      <div class="method-cart">
+        <div class="cart-1 delivery-method" data-method="Elektron">
+          <div class="cart1-content">
+            <img src="Images/method-1.svg" alt="">
+            <p>Elektron bilet və ya vauçer</p>
+          </div>
+        </div>
+        <div class="cart-1 delivery-method" data-method="Məntəqə">
+          <div class="cart1-content">
+            <img src="Images/method-2.svg" alt="">
+            <p>Şəhərin satış məntəqələrində</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+});
+
+// === Məhsulu səbətə əlavə etmək funksiyası ===
+function addToCart(product) {
+  let sebet = JSON.parse(localStorage.getItem("sebet")) || [];
+
+  const alreadyInCart = sebet.some((item) => item.id === product.id);
+  if (alreadyInCart) {
+    alert("Bu məhsul artıq səbətdə var!");
+    return;
+  }
+
+  product.quantity = 1;
+  product.unitPrice = parseFloat(product.price) || 0;
+  product.totalPrice = product.unitPrice * product.quantity;
+
+  sebet.push(product);
+  localStorage.setItem("sebet", JSON.stringify(sebet));
+  alert("Məhsul səbətə əlavə olundu!");
+}

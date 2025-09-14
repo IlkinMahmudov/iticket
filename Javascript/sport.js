@@ -22,83 +22,98 @@ close_bars.addEventListener("click", () => {
   menu.classList.remove("open");
 });
 
+// === Form Açılma / Qapanma ===
+const formLogin2 = document.getElementById("form_login");
+const open_form = document.getElementById("open_form");
+const open_form2 = document.getElementById("open_form2");
+const close_btn = document.getElementById("close_btn");
+const close_btn2 = document.getElementById("close_btn2");
+const form_x = document.getElementById("form_x");
 
-document.addEventListener("DOMContentLoaded", function () {
-    const formLogin2 = document.getElementById("form_login");
-  
-    formLogin2.style.display = "none";
-  
-    const open_form = document.getElementById("open_form");
-    if (open_form) {
-      open_form.addEventListener("click", () => {
-        formLogin2.style.display = "block";
-      });
-    } else {
-      console.error("open_form button not found");
-    }
-  
-    document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-        formLogin2.style.display = "none";
-      }
-    });
-  });
-  
-  document.addEventListener("DOMContentLoaded", function () {
-    const formLogin2 = document.getElementById("form_login");
-  
-    formLogin2.style.display = "none";
-  
-    const open_form2 = document.getElementById("open_form2");
-    if (open_form2) {
-      open_form2.addEventListener("click", () => {
-        formLogin2.style.display = "block";
-      });
-    } else {
-      console.error("open_form button not found");
-    }
-  
-    document.addEventListener("click", (event) => {
-      if (event.target && event.target.id === "close_btn") {
-        formLogin2.style.display = "none";
-      }
-    });
-  });
-  
-  let form_x = document.getElementById("form_x");
+if (formLogin2) formLogin2.style.display = "none";
+if (open_form) open_form.addEventListener("click", () => formLogin2.style.display = "block");
+if (open_form2) open_form2.addEventListener("click", () => formLogin2.style.display = "block");
+if (close_btn) close_btn.addEventListener("click", () => formLogin2.style.display = "none");
+if (form_x) {
   form_x.addEventListener("click", () => {
-    const formLogin2 = (document.getElementById("form_login").style.display =
-      "none");
-    const form_register = (document.getElementById(
-      "form_register"
-    ).style.display = "block");
+    formLogin2.style.display = "none";
+    const form_register = document.getElementById("form_register");
+    if (form_register) form_register.style.display = "block";
   });
-  
+}
+if (close_btn2) {
   const form_register = document.getElementById("form_register");
-  
-  const close_btn = document.getElementById("close_btn2");
-  
-  close_btn.addEventListener("click", () => {
-    form_register.style.display = "none";
+  close_btn2.addEventListener("click", () => {
+    if (form_register) form_register.style.display = "none";
   });
-  const button_event = document.getElementById("button-event");
+}
+
+function fillLoginFormFromStorage() {
+  const userData = localStorage.getItem("user");
+  if (userData) {
+    const user = JSON.parse(userData);
+    document.querySelector('#form_login #login-email').value = user.email || '';
+    document.querySelector('#form_login input[name="password"]').value = user.password || '';
+  }
+}
+
+
+const loginButton = document.querySelector('#form_login .login-btn');
+
+loginButton.addEventListener('click', (e) => {
+  e.preventDefault();
+
+  const email = document.querySelector('#form_login #login-email').value;
+  const password = document.querySelector('#form_login input[name="password"]').value;
+
+  const userData = localStorage.getItem("user");
+
+  if (!userData) {
+    alert("Zəhmət olmasa qeydiyyatdan keçin!");
+    return;
+  }
+
+  const user = JSON.parse(userData);
+
+  if (email === user.email && password === user.password) {
+    alert("Uğurla daxil oldunuz!");
+
+    document.getElementById("form_login").style.display = "none";
+
+
+    const welcomeDiv = document.getElementById("userWelcome");
+    welcomeDiv.textContent = `Xoş gəldin, ${user.name}!`;
+    welcomeDiv.style.display = "block";
+
+
+    const userDisplay = document.getElementById("userDisplay");
+    if (userDisplay) {
+      userDisplay.textContent = user.name;
+    }
+
+  } else {
+    alert("E-poçt və ya şifrə yanlışdır!");
+  }
+});
+
+const button_event = document.getElementById("button-event");
 const spinner = document.querySelector(".spinner");
 
 function Get_Data(fethc_json) {
-    button_event.innerText = "";
-    spinner.style.display = "inline-block";
-    button_event.disabled = true;
+  button_event.innerText = "";
+  spinner.style.display = "inline-block";
+  button_event.disabled = true;
 
-    fetch(fethc_json)
-        .then((response) => response.json())
-        .then((card) => {
-            const events = document.getElementById("event-carts");
+  fetch(fethc_json)
+    .then((response) => response.json())
+    .then((card) => {
+      const events = document.getElementById("event-carts");
 
-            setTimeout(() => {
-                card.cartItems.forEach((item) => {
-                    const cartDiv = document.createElement("div");
-                    cartDiv.classList.add("image-wrapper");
-                    cartDiv.innerHTML = `
+      setTimeout(() => {
+        card.cartItems.forEach((item) => {
+          const cartDiv = document.createElement("div");
+          cartDiv.classList.add("image-wrapper");
+          cartDiv.innerHTML = `
                         <div class="cart2-img">
                             <img src="${item.image[0]}" alt="${item.altText}" class="festival-image">
                             <img src="${item.image[1]}" alt="${item.altText}" class="cart-link2">
@@ -115,25 +130,25 @@ function Get_Data(fethc_json) {
                         </div>
                     `;
 
-                    cartDiv.addEventListener("click", () => {
-                        localStorage.setItem("selectedCartItem", JSON.stringify(item));
-                        window.location.href = "cart.html";
-                    });
+          cartDiv.addEventListener("click", () => {
+            localStorage.setItem("selectedCartItem", JSON.stringify(item));
+            window.location.href = "cart.html";
+          });
 
-                    events.appendChild(cartDiv);
-                });
-
- 
-                button_event.style.display = "none";
-                spinner.style.display = "none";
-            }, 1000);
-        })
-        .catch(error => {
-            console.error("Veri çekme hatası:", error);
-            button_event.innerText = "";
-            spinner.style.display = "none";
-            button_event.disabled = false;
+          events.appendChild(cartDiv);
         });
+
+
+        button_event.style.display = "none";
+        spinner.style.display = "none";
+      }, 1000);
+    })
+    .catch(error => {
+      console.error("Veri çekme hatası:", error);
+      button_event.innerText = "";
+      spinner.style.display = "none";
+      button_event.disabled = false;
+    });
 }
 
 
@@ -141,5 +156,5 @@ Get_Data("Data/cartItem7.json");
 
 
 button_event.addEventListener("click", () => {
-    Get_Data("Data/cartItem7.json");
+  Get_Data("Data/cartItem7.json");
 });

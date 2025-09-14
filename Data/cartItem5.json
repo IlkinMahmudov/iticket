@@ -2,7 +2,7 @@
   "cartItems": [
     {
       "category":"Yenilik",
-      "image": ["Images/cart-50-1.jpg", "Images/cart-41-2.png", "Images/cart-50x.jpg"],
+      "image": ["Images/cart-50-1.jpg", "Images/cart-99-99.png", "Images/cart-50x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "23 may 2025",
       "eventLocation": "Heydər Əliyev Sarayı",
@@ -14,7 +14,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-51-1.jpg", "Images/cart-41-2.png", "Images/cart-51x.jpg"],
+      "image": ["Images/cart-51-1.jpg", "Images/cart-99-99.png", "Images/cart-51x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "07 may 2025",
       "eventLocation": "Sumqayıt şəhəri Kimyaçı Mədəniyyət Sarayı",
@@ -26,7 +26,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-52-1.jpg", "Images/cart-41-2.png", "Images/cart-52x.jpg"],
+      "image": ["Images/cart-52-1.jpg", "Images/cart-99-99.png", "Images/cart-52x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "28 mart 2025",
       "eventLocation": "Milli Gimnastika Arenası",
@@ -38,7 +38,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-53-1.jpg", "Images/cart-41-2.png", "Images/cart-53x.jpg"],
+      "image": ["Images/cart-53-1.jpg", "Images/cart-99-99.png", "Images/cart-53x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "16 mart 2025",
       "eventLocation": "Bakı Musiqi Akademiyası nəzdində Opera Studiyasının Konsert salonu",
@@ -62,7 +62,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-55-1.jpg", "Images/cart-41-2.png", "Images/cart-55x.jpg"],
+      "image": ["Images/cart-55-1.jpg", "Images/cart-99-99.png", "Images/cart-55x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "11 mart 2025",
       "eventLocation": "Hayal Kahvesi",
@@ -87,7 +87,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-57-1.jpg", "Images/cart-41-2.png", "Images/cart-57x.jpg"],
+      "image": ["Images/cart-57-1.jpg", "Images/cart-99-99.png", "Images/cart-57x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "04 mart 2025",
       "eventLocation": "Bank Respublika Arena",
@@ -99,7 +99,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-58-1.jpg", "Images/cart-41-2.png", "Images/cart-58x.jpg"],
+      "image": ["Images/cart-58-1.jpg", "Images/cart-99-99.png", "Images/cart-58x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "15 mart 2025",
       "eventLocation": "Jolly Joker Baku",
@@ -111,7 +111,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-59-1.jpg", "Images/cart-41-2.png", "Images/cart-59x.jpg"],
+      "image": ["Images/cart-59-1.jpg", "Images/cart-99-99.png", "Images/cart-59x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "28 iyun 2025",
       "eventLocation": "Jolly Joker Baku",
@@ -123,7 +123,7 @@
     },
     {
       "category":"Yenilik",
-      "image": ["Images/cart-60-1.jpg", "Images/cart-41-2.png", "Images/cart-60x.jpg"],
+      "image": ["Images/cart-60-1.jpg", "Images/cart-99-99.png", "Images/cart-60x.jpg"],
       "altText": "ALT_TEXT",
       "eventDate": "18 mart 2025",
       "eventLocation": "Beynəlxalq Muğam Mərkəzi",
@@ -148,7 +148,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-62-1.jpg", "Images/cart-41-2.png", "Images/cart-62x.jpg"],
+        "image": ["Images/cart-62-1.jpg", "Images/cart-99-99.png", "Images/cart-62x.jpg"],
         "altText": "ALT_TEXT",
         "eventDate": "08 dekabr 2025",
         "eventLocation": "Heydər Əliyev Sarayı",
@@ -160,7 +160,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-63-1.jpg", "Images/cart-41-2.png", "Images/cart-63x.jpg"],
+        "image": ["Images/cart-63-1.jpg", "Images/cart-99-99.png", "Images/cart-63x.jpg"],
         "altText": "ALT_TEXT",
         "eventDate": "29 aprel 2025",
         "eventLocation": "Azərbaycan Dövlət Akademik Filarmoniyası",
@@ -172,7 +172,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-64-1.jpg", "Images/cart-41-2.png", "Images/cart-64x.jpg"],
+        "image": ["Images/cart-64-1.jpg", "Images/cart-99-99.png", "Images/cart-64x.jpg"],
         "eventDate": "06 mart 2025",
         "eventLocation": "Azərbaycan Dövlət Akademik Filarmoniyası",
         "price": "4",
@@ -183,7 +183,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-65-1.jpg", "Images/cart-41-2.png", "Images/cart-65x.jpg"],
+        "image": ["Images/cart-65-1.jpg", "Images/cart-99-99.png", "Images/cart-65x.jpg"],
         "eventDate": "04 mart 2025",
         "eventLocation": "Azərbaycan Dövlət Akademik Filarmoniyası",
         "price": "4",
@@ -194,7 +194,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-66-1.jpg", "Images/cart-41-2.png", "Images/cart-66x.jpg"],
+        "image": ["Images/cart-66-1.jpg", "Images/cart-99-99.png", "Images/cart-66x.jpg"],
         "eventDate": "10 may 2025",
         "eventLocation": "Heydər Əliyev Sarayı",
         "price": "20",
@@ -205,7 +205,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-67-1.jpg", "Images/cart-41-2.png", "Images/cart-67x.jpg"],
+        "image": ["Images/cart-67-1.jpg", "Images/cart-99-99.png", "Images/cart-67x.jpg"],
         "eventDate": "17 aprel 2025",
         "eventLocation": "Azərbaycan Dövlət Akademik Filarmoniyası",
         "price": "4",
@@ -216,7 +216,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-68-1.jpg", "Images/cart-41-2.png", "Images/cart-68x.jpg"],
+        "image": ["Images/cart-68-1.jpg", "Images/cart-99-99.png", "Images/cart-68x.jpg"],
         "eventDate": "26 aprel 2025",
         "eventLocation": "Azərbaycan Dövlət Akademik Filarmoniyası",
         "price": "4",
@@ -227,7 +227,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-69-1.jpg", "Images/cart-41-2.png", "Images/cart-69x.jpg"],
+        "image": ["Images/cart-69-1.jpg", "Images/cart-99-99.png", "Images/cart-69x.jpg"],
         "eventDate": "26 mart 2025",
         "eventLocation": "Qəbələ rayon Mədəniyyət Mərkəzi",
         "price": "10",
@@ -250,7 +250,7 @@
 
       {
         "category":"Yenilik",
-        "image": ["Images/cart-71-1.jpg", "Images/cart-41-2.png", "Images/cart-71x.jpg"],
+        "image": ["Images/cart-71-1.jpg", "Images/cart-99-99.png", "Images/cart-71x.jpg"],
         "eventDate": "28 mart 2025",
         "eventLocation": "Rəşid Behbudov adına Dövlət Mahnı Teatrı",
         "price": "20",
@@ -273,7 +273,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-73-1.jpg", "Images/cart-41-2.png", "Images/cart-73x.jpg"],
+        "image": ["Images/cart-73-1.jpg", "Images/cart-99-99.png", "Images/cart-73x.jpg"],
         "eventDate": "14 may 2025",
         "eventLocation": "Heydər Əliyev Sarayı",
         "price": "20",
@@ -284,7 +284,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-74-1.jpg", "Images/cart-41-2.png", "Images/cart-74x.jpg"],
+        "image": ["Images/cart-74-1.jpg", "Images/cart-99-99.png", "Images/cart-74x.jpg"],
         "eventDate": "07 iyun 2025",
         "eventLocation": "Heydər Əliyev Sarayı",
         "price": "20",
@@ -306,7 +306,7 @@
       },
       {
         "category":"Yenilik",
-        "image": ["Images/cart-76-1.jpg", "Images/cart-41-2.png", "Images/cart-75x.jpg"],
+        "image": ["Images/cart-76-1.jpg", "Images/cart-99-99.png", "Images/cart-75x.jpg"],
         "eventDate": "07 mart 2025",
         "eventLocation": "Heydər Əliyev Sarayı",
         "price": "15",

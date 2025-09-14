@@ -2,7 +2,7 @@
     "cartItems": [
         {
           "category":"Həftəsonları",
-            "image": ["Images/cart-82-1.jpg", "Images/cart-41-2.png", "Images/cart-82x.jpg"],
+            "image": ["Images/cart-82-1.jpg", "Images/cart-99-99.png", "Images/cart-82x.jpg"],
             "altText": "ALT_TEXT",
             "eventDate": "02 mart 2025",
             "eventLocation": " Təlaş. Təkamül M",
@@ -17,7 +17,7 @@
           {
 
             "category":"Həftəsonları",
-            "image": ["Images/cart-83-1.jpg", "Images/cart-41-2.png" ,  "Images/cart-83x.jpg"],
+            "image": ["Images/cart-83-1.jpg", "Images/cart-99-99.png" ,  "Images/cart-83x.jpg"],
             "altText": "ALT_TEXT",
             "eventDate": "01 mart 2025",
             "eventLocation": "Sumqayıt şəhəri Kimyaçı Mədəniyyət Sarayı",
@@ -80,7 +80,7 @@
           },
           {
             "category":"Həftəsonları",
-            "image": ["Images/cart-88-1.jpg", "Images/cart-41-2.png", "Images/cart-88x.jpg"],
+            "image": ["Images/cart-88-1.jpg", "Images/cart-99-99.png", "Images/cart-88x.jpg"],
             "altText": "ALT_TEXT",
             "eventDate": "01 mart 2025",
             "eventLocation": "MOBLACK. MOON SESSION. Phase 02.",
@@ -93,7 +93,7 @@
           
           {
             "category":"Həftəsonları",
-            "image": ["Images/cart-89-1.jpg", "Images/cart-41-2.png",  "Images/cart-89x.jpg"],
+            "image": ["Images/cart-89-1.jpg", "Images/cart-99-99.png",  "Images/cart-89x.jpg"],
             "altText": "ALT_TEXT",
             "eventDate": "02 mart 2025",
             "eventLocation": "  Ay mama, Qruffalo!",
@@ -105,7 +105,7 @@
           },
           {
             "category":"Həftəsonları",
-            "image": ["Images/cart-90-1.jpg", "Images/cart-41-2.png",  "Images/cart-90x.jpg"],
+            "image": ["Images/cart-90-1.jpg", "Images/cart-99-99.png",  "Images/cart-90x.jpg"],
             "altText": "ALT_TEXT",
             "eventDate": "02 mart 2025",
             "eventLocation": "Hans Zimmer Kainatı",
@@ -117,7 +117,7 @@
           },
           {
             "category":"Həftəsonları",
-            "image": ["Images/cart-91-1.jpg", "Images/cart-41-2.png",  "Images/cart-91x.jpg"],
+            "image": ["Images/cart-91-1.jpg", "Images/cart-99-99.png",  "Images/cart-91x.jpg"],
             "altText": "ALT_TEXT",
             "eventDate": "02 mart 2025",
             "eventLocation":   "Neoklassikanın Şedevrləri",
